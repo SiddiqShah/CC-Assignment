@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Categories - Task Manager{% endblock %}
+{% block content %}
+<h1>Categories</h1>
+<form method="post" class="filters">
+  <input name="name" placeholder="New category name" required maxlength="40">
+  <input type="color" name="color" value="#4f46e5">
+  <button class="btn">Add category</button>
+</form>
+<table>
+  <thead><tr><th>Name</th><th>Tasks</th><th></th></tr></thead>
+  <tbody>
+  {% for c in categories %}
+    <tr>
+      <td><span class="tag" style="background: {{ c.color }}">{{ c.name }}</span></td>
+      <td><a href="{{ url_for('tasks.list_tasks', category=c.id) }}">{{ c.task_count }}</a></td>
+      <td class="actions">
+        <form method="post" action="{{ url_for('categories.delete_category', category_id=c.id) }}" class="inline"
+              onsubmit="return confirm('Delete this category?')">
+          <button class="link danger">Delete</button>
+        </form>
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

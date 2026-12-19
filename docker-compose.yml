@@ -1,0 +1,17 @@
+# Run the app locally with Docker:  docker compose up --build
+services:
+  web:
+    build:
+      context: .
+      args:
+        APP_VERSION: local-docker
+    image: taskmanager:local
+    ports:
+      - "8000:8000"
+    environment:
+      SECRET_KEY: local-dev-secret
+      APP_ENV: development
+    volumes:
+      - taskdata:/app/data
+volumes:
+  taskdata:
