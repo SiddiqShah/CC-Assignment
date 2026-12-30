@@ -11,10 +11,10 @@ set -euo pipefail
 
 # ---------- EDIT THESE ----------
 RG="rg-taskmanager"
-LOCATION="centralindia"                       # any region close to you
+LOCATION="malaysiawest"                       # any region close to you
 PLAN="plan-taskmanager"
 WEBAPP="taskmanager-devops-demo"              # must be globally unique -> becomes <name>.azurewebsites.net
-GITHUB_REPO="your-github-user/taskmanager"    # owner/repo, used for the OIDC trust
+GITHUB_REPO="SiddiqShah/taskmanager"    # owner/repo, used for the OIDC trust
 SKU="B1"                                      # B1 is cheap; F1 (free) does not support "Always On"
 # --------------------------------
 
