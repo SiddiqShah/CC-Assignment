@@ -1,9 +1,1 @@
 __pycache__/
-*.pyc
-.venv/
-venv/
-instance/
-*.db
-.pytest_cache/
-.env
-test-results/
